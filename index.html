@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ĀGAVE — Intelligent Hair & Scalp Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Minimal Oura-style Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#hero" class="brand-wordmark" aria-label="Agave Home">
+        <span class="brand-macron">Ā</span>GAVE
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#scan-studio" class="nav-link">Scan</a>
+        <a href="#dashboard" class="nav-link">Your Scalp</a>
+        <a href="#ai-methodology" class="nav-link">AI Model</a>
+        <a href="#history-section" class="nav-link">History</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-circle-btn" id="openModelSettingsBtn" title="AI Model Settings" aria-label="AI Model Settings">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section (Oura Ring 5 Minimal Editorial Aesthetic) -->
+    <section class="hero" id="hero">
+      <!-- Sculptural ambient metallic rings inspired by Oura's studio composition -->
+      <div class="hero-ambient" aria-hidden="true">
+        <svg class="hero-ring hero-ring-top-left" viewBox="0 0 600 600" fill="none">
+          <defs>
+            <linearGradient id="ringBronze" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#17171A" />
+              <stop offset="38%" stop-color="#3C3733" />
+              <stop offset="68%" stop-color="#B99A82" />
+              <stop offset="100%" stop-color="#1A1B1F" />
+            </linearGradient>
+            <linearGradient id="ringInner" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#0B0B0D" />
+              <stop offset="50%" stop-color="#585B63" />
+              <stop offset="100%" stop-color="#141518" />
+            </linearGradient>
+          </defs>
+          <circle cx="170" cy="170" r="300" stroke="url(#ringBronze)" stroke-width="58" opacity="0.92" />
+          <circle cx="170" cy="170" r="271" stroke="url(#ringInner)" stroke-width="10" opacity="0.7" />
+          <circle cx="170" cy="170" r="329" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+          <!-- Subtle optical sensor glint -->
+          <ellipse cx="366" cy="390" rx="34" ry="12" transform="rotate(-42 366 390)" fill="rgba(162, 210, 190, 0.28)" />
+        </svg>
+
+        <svg class="hero-ring hero-ring-bottom-right" viewBox="0 0 600 600" fill="none">
+          <defs>
+            <linearGradient id="ringTitanium" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#E7E9EE" />
+              <stop offset="35%" stop-color="#9CA0AA" />
+              <stop offset="65%" stop-color="#3B3E46" />
+              <stop offset="100%" stop-color="#D4D7DF" />
+            </linearGradient>
+          </defs>
+          <circle cx="440" cy="440" r="290" stroke="url(#ringTitanium)" stroke-width="50" opacity="0.88" />
+          <circle cx="440" cy="440" r="265" stroke="rgba(255,255,255,0.45)" stroke-width="2" />
+          <circle cx="440" cy="440" r="315" stroke="rgba(18,19,22,0.55)" stroke-width="4" />
+        </svg>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span>Āgave Vision</span>
+          <span class="eyebrow-badge">AI</span>
+        </div>
+
+        <h1 class="hero-title">Built to see deeper</h1>
+
+        <p class="hero-subtitle">
+          Clinical-grade hair and scalp intelligence. Analyze follicular density, recession risk, scalp health, and unique strand attributes from four simple angles.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#scan-studio" class="btn-pill btn-pill-light">Start Scan</a>
+          <button type="button" class="btn-pill btn-pill-ghost" id="heroSampleBtn">Explore Sample Report</button>
+        </div>
+      </div>
+
+      <div class="hero-scroll-cue">
+        <span>Scroll to analyze</span>
+        <span class="scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- 4-Angle Capture & Upload Studio -->
+    <section class="section scan-studio" id="scan-studio">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Four-Angle Capture</p>
+          <h2 class="section-title">Upload or capture your angles</h2>
+          <p class="section-desc">
+            Our multi-factor AI model evaluates regional follicular counts, hairline geometry, scalp contrast, strand curvature, and surface reflectance across all four views.
+          </p>
+        </div>
+
+        <!-- Sample Presets Strip -->
+        <div class="preset-bar">
+          <span class="preset-label">Quick demo profiles</span>
+          <div class="preset-pills">
+            <button type="button" class="preset-pill" data-preset="early-recession">Stage 2 · Early Recession</button>
+            <button type="button" class="preset-pill" data-preset="healthy-dense">Stage 1 · High Density</button>
+            <button type="button" class="preset-pill" data-preset="thinning-dry">Stage 3 · Vertex Thinning</button>
+          </div>
+        </div>
+
+        <!-- 4 Angle Upload Cards -->
+        <div class="angle-grid" id="angleGrid">
+          <!-- Crown / Vertex -->
+          <div class="angle-card" data-angle="crown">
+            <div class="angle-preview" data-dropzone="crown">
+              <img class="angle-img" alt="Crown view preview" hidden />
+              <div class="angle-placeholder">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <circle cx="12" cy="12" r="3" stroke-dasharray="2 2"></circle>
+                </svg>
+                <span>Drop photo or browse</span>
+              </div>
+              <button type="button" class="angle-remove" title="Remove photo" hidden>&times;</button>
+            </div>
+            <div class="angle-meta">
+              <div>
+                <h3>01 · Crown</h3>
+                <p>Vertex density &amp; swirl coverage</p>
+              </div>
+              <div class="angle-actions">
+                <label class="text-action">
+                  Upload
+                  <input type="file" accept="image/*" class="angle-file-input" data-angle="crown" hidden />
+                </label>
+                <button type="button" class="text-action camera-trigger" data-angle="crown">Camera</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Side / Temple -->
+          <div class="angle-card" data-angle="side">
+            <div class="angle-preview" data-dropzone="side">
+              <img class="angle-img" alt="Side temple preview" hidden />
+              <div class="angle-placeholder">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <path d="M16 4c-5 0-9 3.8-9 8.5 0 2.5 1.1 4.8 3 6.5"></path>
+                  <path d="M12 8c2.2 0 4 1.8 4 4s-1.8 4-4 4" stroke-dasharray="2 2"></path>
+                </svg>
+                <span>Drop photo or browse</span>
+              </div>
+              <button type="button" class="angle-remove" title="Remove photo" hidden>&times;</button>
+            </div>
+            <div class="angle-meta">
+              <div>
+                <h3>02 · Temple</h3>
+                <p>Lateral recession &amp; strand wave</p>
+              </div>
+              <div class="angle-actions">
+                <label class="text-action">
+                  Upload
+                  <input type="file" accept="image/*" class="angle-file-input" data-angle="side" hidden />
+                </label>
+                <button type="button" class="text-action camera-trigger" data-angle="side">Camera</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Back / Occipital -->
+          <div class="angle-card" data-angle="back">
+            <div class="angle-preview" data-dropzone="back">
+              <img class="angle-img" alt="Back occipital preview" hidden />
+              <div class="angle-placeholder">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <path d="M5 19a7 7 0 0 1 14 0"></path>
+                  <line x1="8" y1="12" x2="16" y2="12" stroke-dasharray="2 2"></line>
+                </svg>
+                <span>Drop photo or browse</span>
+              </div>
+              <button type="button" class="angle-remove" title="Remove photo" hidden>&times;</button>
+            </div>
+            <div class="angle-meta">
+              <div>
+                <h3>03 · Occipital</h3>
+                <p>Donor baseline &amp; split ends</p>
+              </div>
+              <div class="angle-actions">
+                <label class="text-action">
+                  Upload
+                  <input type="file" accept="image/*" class="angle-file-input" data-angle="back" hidden />
+                </label>
+                <button type="button" class="text-action camera-trigger" data-angle="back">Camera</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Front / Hairline -->
+          <div class="angle-card" data-angle="front">
+            <div class="angle-preview" data-dropzone="front">
+              <img class="angle-img" alt="Front hairline preview" hidden />
+              <div class="angle-placeholder">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <rect x="5" y="4" width="14" height="16" rx="7"></rect>
+                  <path d="M7 9.5c2.5-1.5 7.5-1.5 10 0" stroke-dasharray="2 2"></path>
+                </svg>
+                <span>Drop photo or browse</span>
+              </div>
+              <button type="button" class="angle-remove" title="Remove photo" hidden>&times;</button>
+            </div>
+            <div class="angle-meta">
+              <div>
+                <h3>04 · Hairline</h3>
+                <p>Frontal density &amp; symmetry</p>
+              </div>
+              <div class="angle-actions">
+                <label class="text-action">
+                  Upload
+                  <input type="file" accept="image/*" class="angle-file-input" data-angle="front" hidden />
+                </label>
+                <button type="button" class="text-action camera-trigger" data-angle="front">Camera</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scan-footer">
+          <div class="engine-status" id="engineStatus">
+            <span class="status-dot"></span>
+            <span id="engineStatusText">Āgave Local Vision Model v2 · Multi-Factor CV Active</span>
+          </div>
+          <div class="scan-cta-row">
+            <button type="button" class="btn-pill btn-pill-subtle" id="clearPhotosBtn">Clear</button>
+            <button type="button" class="btn-pill btn-pill-light" id="runAnalysisBtn" disabled>
+              Run AI Analysis
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scanning Progress Overlay -->
+    <section class="section scanning-state" id="scanningState" hidden>
+      <div class="container scanning-inner">
+        <div class="scan-orb" aria-hidden="true">
+          <div class="scan-orb-ring"></div>
+          <div class="scan-orb-core"></div>
+        </div>
+        <p class="section-kicker">Analyzing Four Angles</p>
+        <h2 class="section-title" id="scanningStepTitle">Extracting follicular density maps…</h2>
+        <div class="scan-progress-track">
+          <div class="scan-progress-fill" id="scanProgressFill"></div>
+        </div>
+        <div class="scan-telemetry" id="scanTelemetry">
+          Inspecting frontal, occipital, and vertex regions
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Analysis Dashboard -->
+    <section class="section dashboard-section" id="dashboard" hidden>
+      <div class="container">
+        <!-- Dashboard Header + 4-Angle Thumbnail Strip -->
+        <div class="dashboard-top">
+          <div>
+            <p class="section-kicker">Biometric Hair Report</p>
+            <h2 class="section-title">Your Scalp &amp; Strand Profile</h2>
+            <p class="report-timestamp" id="reportTimestamp"></p>
+          </div>
+
+          <div class="thumb-strip" id="dashboardThumbStrip" aria-label="Analyzed angles">
+            <!-- Populated dynamically with the 4 analyzed angle photos -->
+          </div>
+        </div>
+
+        <!-- Minimal Filter Tabs -->
+        <div class="pillar-tabs" role="tablist">
+          <button type="button" class="pillar-tab active" data-tab="all" role="tab" aria-selected="true">Overview</button>
+          <button type="button" class="pillar-tab" data-tab="recession" role="tab" aria-selected="false">Recession &amp; Loss</button>
+          <button type="button" class="pillar-tab" data-tab="health" role="tab" aria-selected="false">Scalp Health</button>
+          <button type="button" class="pillar-tab" data-tab="attributes" role="tab" aria-selected="false">Attributes</button>
+          <button type="button" class="pillar-tab" data-tab="insights" role="tab" aria-selected="false">AI Synthesis</button>
+        </div>
+
+        <!-- Pillar 1: Hair Recession & Loss -->
+        <div class="pillar-block" data-pillar="recession">
+          <div class="pillar-heading">
+            <h3>Recession &amp; Follicular Loss</h3>
+            <span class="pillar-badge" id="modelBadge">Multi-Factor CV Model</span>
+          </div>
+
+          <div class="metrics-grid metrics-grid-recession">
+            <!-- Hairloss Stage Card (Wide) -->
+            <article class="metric-card metric-card-wide">
+              <div class="metric-card-split">
+                <div class="metric-left">
+                  <div class="metric-label-row">
+                    <span class="metric-label">Hairloss Stage</span>
+                    <button type="button" class="info-btn" data-info="hairlossStage" aria-label="About Hairloss Stage">i</button>
+                  </div>
+                  <div class="metric-sub-group">
+                    <span class="metric-micro-label">Hair Loss Type</span>
+                    <div class="metric-secondary-val" id="valHairLossType">Androgenic Alopecia</div>
+                  </div>
+                </div>
+
+                <div class="stage-gauge-wrap">
+                  <svg class="stage-gauge" viewBox="0 0 200 118" aria-label="Hairloss stage gauge">
+                    <defs>
+                      <linearGradient id="stageArcGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#5EB88A" />
+                        <stop offset="45%" stop-color="#D9C25B" />
+                        <stop offset="75%" stop-color="#DE8A52" />
+                        <stop offset="100%" stop-color="#D45B56" />
+                      </linearGradient>
+                    </defs>
+                    <!-- Background track -->
+                    <path d="M 24 96 A 76 76 0 0 1 176 96" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="14" stroke-linecap="round" />
+                    <!-- Colored arc -->
+                    <path d="M 24 96 A 76 76 0 0 1 176 96" fill="none" stroke="url(#stageArcGrad)" stroke-width="14" stroke-linecap="round" />
+                    <!-- Needle group -->
+                    <g id="stageNeedleGroup" transform="rotate(-55 100 96)">
+                      <line x1="100" y1="96" x2="100" y2="34" stroke="#F6F5F2" stroke-width="2.5" stroke-linecap="round" />
+                      <circle cx="100" cy="96" r="6" fill="#F6F5F2" />
+                      <circle cx="100" cy="96" r="2.5" fill="#1C1D21" />
+                    </g>
+                  </svg>
+                  <div class="stage-label" id="valStageLabel">Stage 2</div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Risk of Recession -->
+            <article class="metric-card">
+              <div class="metric-label-row">
+                <span class="metric-label">Risk of Recession</span>
+                <button type="button" class="info-btn" data-info="recessionRisk" aria-label="About Risk of Recession">i</button>
+              </div>
+              <div class="metric-value" id="valRecessionRisk">78.2%</div>
+              <div class="metric-bar">
+                <div class="metric-bar-fill tone-amber" id="barRecessionRisk" style="width: 78.2%"></div>
+              </div>
+            </article>
+
+            <!-- Hair Loss -->
+            <article class="metric-card">
+              <div class="metric-label-row">
+                <span class="metric-label">Hair Loss</span>
+                <button type="button" class="info-btn" data-info="hairLossSeverity" aria-label="About Hair Loss">i</button>
+              </div>
+              <div class="metric-value" id="valHairLossSeverity">Mild</div>
+              <div class="metric-bar">
+                <div class="metric-bar-fill tone-amber" id="barHairLossSeverity" style="width: 45%"></div>
+              </div>
+            </article>
+
+            <!-- Scalp Hair Counts (Wide) -->
+            <article class="metric-card metric-card-wide">
+              <div class="metric-label-row">
+                <span class="metric-label">Scalp Hair Counts</span>
+                <button type="button" class="info-btn" data-info="scalpHairCounts" aria-label="About Scalp Hair Counts">i</button>
+              </div>
+              <div class="hair-counts-grid">
+                <div class="count-item">
+                  <span class="count-region">Frontal</span>
+                  <div class="count-val-row">
+                    <span class="count-number" id="valCountFrontal">87</span>
+                    <span class="count-unit">per cm²</span>
+                  </div>
+                </div>
+                <div class="count-item">
+                  <span class="count-region">Occipital</span>
+                  <div class="count-val-row">
+                    <span class="count-number" id="valCountOccipital">108</span>
+                    <span class="count-unit">per cm²</span>
+                  </div>
+                </div>
+                <div class="count-item">
+                  <span class="count-region">Vertex</span>
+                  <div class="count-val-row">
+                    <span class="count-number" id="valCountVertex">60</span>
+                    <span class="count-unit">per cm²</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Pillar 2: Scalp & Strand Health -->
+        <div class="pillar-block" data-pillar="health">
+          <div class="pillar-heading">
+            <h3>Scalp &amp; Strand Health</h3>
+          </div>
+
+          <div class="metrics-grid metrics-grid-2col">
+            <!-- Scalp Health Score (Full Width) -->
+            <article class="metric-card metric-card-wide">
+              <div class="metric-label-row">
+                <span class="metric-label">Scalp Health</span>
+                <button type="button" class="info-btn" data-info="scalpHealth" aria-label="About Scalp Health">i</button>
+              </div>
+              <div class="metric-value metric-value-lg" id="valScalpHealth">78</div>
+              <div class="metric-bar">
+                <div class="metric-bar-fill tone-sage" id="barScalpHealth" style="width: 78%"></div>
+              </div>
+            </article>
+
+            <!-- Split Ends -->
+            <article class="metric-card">
+              <div class="metric-label-row">
+                <span class="metric-label">Split Ends</span>
+                <button type="button" class="info-btn" data-info="splitEnds" aria-label="About Split Ends">i</button>
+              </div>
+              <div class="metric-value" id="valSplitEnds">Minimal</div>
+              <div class="metric-bar">
+                <div class="metric-bar-fill tone-sage" id="barSplitEnds" style="width: 72%"></div>
+              </div>
+            </article>
+
+            <!-- Breakage -->
+            <article class="metric-card">
+              <div class="metric-label-row">
+                <span class="metric-label">Breakage</span>
+                <button type="button" class="info-btn" data-info="breakage" aria-label="About Breakage">i</button>
+              </div>
+              <div class="metric-value" id="valBreakage">None</div>
+              <div class="metric-bar">
+                <div class="metric-bar-fill tone-sage" id="barBreakage" style="width: 90%"></div>
+              </div>
+            </article>
+
+            <!-- Frizz -->
+            <article class="metric-card">
+              <div class="metric-label-row">
+                <span class="metric-label">Frizz</span>
+                <button type="button" class="info-btn" data-info="frizz" aria-label="About Frizz">i</button>
+              </div>
+              <div class="metric-value" id="valFrizz">Mild</div>
+              <div class="metric-bar">
+                <div class="metric-bar-fill tone-amber" id="barFrizz" style="width: 56%"></div>
+              </div>
+            </article>
+
+            <!-- Dandruff -->
+            <article class="metric-card">
+              <div class="metric-label-row">
+                <span class="metric-label">Dandruff</span>
+                <button type="button" class="info-btn" data-info="dandruff" aria-label="About Dandruff">i</button>
+              </div>
+              <div class="metric-value" id="valDandruff">Fading</div>
+              <div class="metric-bar">
+                <div class="metric-bar-fill tone-coral" id="barDandruff" style="width: 42%"></div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Pillar 3: Unique Attributes -->
+        <div class="pillar-block" data-pillar="attributes">
+          <div class="pillar-heading">
+            <h3>Unique Hair Attributes</h3>
+          </div>
+
+          <div class="metrics-grid metrics-grid-3col">
+            <!-- Density -->
+            <article class="metric-card">
+              <div class="metric-label-row">
+                <span class="metric-label">Density</span>
+                <button type="button" class="info-btn" data-info="density" aria-label="About Density">i</button>
+              </div>
+              <div class="metric-value" id="valDensity">78.2%</div>
+              <div class="metric-bar">
+                <div class="metric-bar-fill tone-sage" id="barDensity" style="width: 78.2%"></div>
+              </div>
+            </article>
+
+            <!-- Type -->
+            <article class="metric-card">
+              <div class="metric-label-row">
+                <span class="metric-label">Type</span>
+                <button type="button" class="info-btn" data-info="hairType" aria-label="About Hair Type">i</button>
+              </div>
+              <div class="metric-value" id="valHairType">Wavy</div>
+              <div class="metric-bar">
+                <div class="metric-bar-fill tone-slate" id="barHairType" style="width: 55%"></div>
+              </div>
+            </article>
+
+            <!-- Texture -->
+            <article class="metric-card">
+              <div class="metric-label-row">
+                <span class="metric-label">Texture</span>
+                <button type="button" class="info-btn" data-info="texture" aria-label="About Texture">i</button>
+              </div>
+              <div class="metric-value" id="valTexture">Coarse</div>
+              <div class="metric-bar">
+                <div class="metric-bar-fill tone-slate" id="barTexture" style="width: 82%"></div>
+              </div>
+            </article>
+
+            <!-- Porosity -->
+            <article class="metric-card">
+              <div class="metric-label-row">
+                <span class="metric-label">Porosity</span>
+                <button type="button" class="info-btn" data-info="porosity" aria-label="About Porosity">i</button>
+              </div>
+              <div class="metric-value" id="valPorosity">Medium</div>
+              <div class="metric-bar">
+                <div class="metric-bar-fill tone-slate" id="barPorosity" style="width: 58%"></div>
+              </div>
+            </article>
+
+            <!-- Volume -->
+            <article class="metric-card">
+              <div class="metric-label-row">
+                <span class="metric-label">Volume</span>
+                <button type="button" class="info-btn" data-info="volume" aria-label="About Volume">i</button>
+              </div>
+              <div class="metric-value" id="valVolume">Flat</div>
+              <div class="metric-bar">
+                <div class="metric-bar-fill tone-coral" id="barVolume" style="width: 34%"></div>
+              </div>
+            </article>
+
+            <!-- Shine -->
+            <article class="metric-card">
+              <div class="metric-label-row">
+                <span class="metric-label">Shine</span>
+                <button type="button" class="info-btn" data-info="shine" aria-label="About Shine">i</button>
+              </div>
+              <div class="metric-value" id="valShine">92%</div>
+              <div class="metric-bar">
+                <div class="metric-bar-fill tone-sage" id="barShine" style="width: 92%"></div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Pillar 4: Multi-Factor AI Clinical Synthesis -->
+        <div class="pillar-block" data-pillar="insights">
+          <div class="pillar-heading">
+            <h3>AI Multi-Factor Synthesis</h3>
+          </div>
+
+          <div class="synthesis-grid">
+            <article class="synthesis-card">
+              <p class="section-kicker">Clinical Summary</p>
+              <h4 class="synthesis-headline" id="aiSummaryHeadline">Early frontal-vertex contrast with strong donor density</h4>
+              <p class="synthesis-body" id="aiSummaryBody"></p>
+
+              <div class="factor-weights">
+                <span class="metric-micro-label">Extracted Computer Vision Signals</span>
+                <div class="factor-bars" id="factorBars"></div>
+              </div>
+            </article>
+
+            <article class="synthesis-card">
+              <p class="section-kicker">Personalized Protocol</p>
+              <h4 class="synthesis-headline">Recommended Care Cadence</h4>
+              <ul class="protocol-list" id="protocolList"></ul>
+              <p class="clinical-disclaimer">
+                Āgave AI provides cosmetic and biometric trend analysis for informational purposes and does not replace a licensed dermatologist.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How the AI Model Works (Editorial Minimalist Explainer) -->
+    <section class="section methodology-section" id="ai-methodology">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">The Intelligence</p>
+          <h2 class="section-title">How Āgave evaluates your hair</h2>
+          <p class="section-desc">
+            Every scan runs a multi-factor computer vision pipeline across all four angles—optionally enhanced with Gemini Vision for multimodal clinical reasoning.
+          </p>
+        </div>
+
+        <div class="method-grid">
+          <div class="method-item">
+            <span class="method-num">01</span>
+            <h3>Follicular Density &amp; Regional Ratios</h3>
+            <p>Compares hair-to-scalp luminance coverage across the frontal hairline, vertex crown, and occipital donor zone to estimate follicular units per cm² and Norwood stage.</p>
+          </div>
+          <div class="method-item">
+            <span class="method-num">02</span>
+            <h3>Structural Gradient &amp; Curvature</h3>
+            <p>Runs directional Sobel edge analysis to classify strand wave pattern (Straight to Coily), shaft coarseness, frizz dispersion, and split-end micro-fraying.</p>
+          </div>
+          <div class="method-item">
+            <span class="method-num">03</span>
+            <h3>Surface Reflectance &amp; Scalp Clarity</h3>
+            <p>Measures specular highlight distribution for cuticle shine and porosity, alongside high-pass contrast detection to identify scalp flaking and redness.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Saved Scan History -->
+    <section class="section history-section" id="history-section">
+      <div class="container">
+        <div class="section-header-inline">
+          <div>
+            <p class="section-kicker">Longitudinal Tracking</p>
+            <h2 class="section-title">Scan History</h2>
+          </div>
+          <button type="button" class="btn-pill btn-pill-subtle" id="clearHistoryBtn">Clear History</button>
+        </div>
+
+        <div class="history-list" id="historyList">
+          <div class="history-empty">No scans saved yet. Run an analysis above to start tracking your baseline.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="brand-wordmark"><span class="brand-macron">Ā</span>GAVE</span>
+      <span class="footer-note">Minimalist Hair &amp; Scalp Intelligence</span>
+    </div>
+  </footer>
+
+  <!-- Metric Info Popover Modal -->
+  <div class="modal-backdrop" id="infoModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+      <div class="modal-header">
+        <h3 id="infoModalTitle">Metric</h3>
+        <button type="button" class="modal-close" id="closeInfoModal" aria-label="Close">&times;</button>
+      </div>
+      <p class="modal-body" id="infoModalBody"></p>
+    </div>
+  </div>
+
+  <!-- Camera Capture Modal -->
+  <div class="modal-backdrop" id="cameraModal" hidden>
+    <div class="modal-card modal-card-wide" role="dialog" aria-modal="true" aria-labelledby="cameraModalTitle">
+      <div class="modal-header">
+        <h3 id="cameraModalTitle">Capture Angle</h3>
+        <button type="button" class="modal-close" id="closeCameraModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="camera-stage">
+        <video id="cameraVideo" autoplay playsinline></video>
+        <div class="camera-guide-oval" aria-hidden="true"></div>
+      </div>
+      <p class="camera-hint" id="cameraHint">Position your scalp within the guide in even lighting.</p>
+      <div class="modal-footer">
+        <button type="button" class="btn-pill btn-pill-subtle" id="cancelCameraBtn">Cancel</button>
+        <button type="button" class="btn-pill btn-pill-light" id="snapPhotoBtn">Capture Photo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Model Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+      <div class="modal-header">
+        <h3 id="settingsModalTitle">AI Analysis Engine</h3>
+        <button type="button" class="modal-close" id="closeSettingsModal" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="settings-body">
+        <label class="radio-option">
+          <input type="radio" name="aiMode" value="local" checked />
+          <div>
+            <strong>Āgave Local Vision Model v2</strong>
+            <p>Runs pixel-level computer vision and multi-factor clinical scoring directly on your device. No API key required.</p>
+          </div>
+        </label>
+
+        <label class="radio-option">
+          <input type="radio" name="aiMode" value="gemini" />
+          <div>
+            <strong>Gemini Vision (Cloud Multimodal AI)</strong>
+            <p>Sends your four angles to Gemini 2.5 Flash via the local Python backend for deep multimodal clinical reasoning.</p>
+          </div>
+        </label>
+
+        <div class="api-key-group" id="apiKeyGroup" hidden>
+          <label for="geminiApiKeyInput">Gemini API Key (optional if set in server env)</label>
+          <input type="password" id="geminiApiKeyInput" placeholder="AIza..." autocomplete="off" />
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-pill btn-pill-light" id="saveSettingsBtn">Save Engine</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
