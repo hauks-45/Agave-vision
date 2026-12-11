@@ -1,4 +1,4 @@
-"""Shared Gemini Vision clinical analysis logic for local server and Vercel."""
+"""Shared Gemini Vision clinical analysis logic for local server and Vercel (6-Angle 360° Spatial)."""
 
 import json
 import os
@@ -7,9 +7,9 @@ import urllib.request
 
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
 
-CLINICAL_PROMPT = """You are Āgave Vision, a clinical trichology and cosmetic hair/scalp AI analysis model.
-You are given four scalp/hair angles (crown/vertex, side/temple, back/occipital, front/hairline) along with extracted pixel-level computer vision telemetry.
-Analyze all four images carefully and return ONLY valid JSON matching this exact schema:
+CLINICAL_PROMPT = """You are Āgave Vision, a clinical trichology and 3D spatial hair/scalp AI analysis model.
+You are given up to six scalp/hair angles (front/hairline, leftTemple, rightTemple, top/part-line, crown/vertex, back/occipital) along with extracted pixel-level computer vision telemetry.
+Analyze all images carefully and return ONLY valid JSON matching this exact schema:
 {
   "recession": {
     "stage": <integer 1 to 7>,
@@ -18,6 +18,9 @@ Analyze all four images carefully and return ONLY valid JSON matching this exact
     "hairLossSeverity": <"None" | "Mild" | "Moderate" | "Advanced">,
     "counts": {
       "frontal": <integer 35 to 130>,
+      "leftTemple": <integer 35 to 130>,
+      "rightTemple": <integer 35 to 130>,
+      "midScalp": <integer 40 to 135>,
       "occipital": <integer 65 to 140>,
       "vertex": <integer 35 to 130>
     }
@@ -39,7 +42,7 @@ Analyze all four images carefully and return ONLY valid JSON matching this exact
   },
   "synthesis": {
     "headline": <concise 6-10 word editorial clinical headline>,
-    "body": <2-3 sentence calm, evidence-based synthesis referencing density, regional counts, scalp health, and strand attributes>,
+    "body": <2-3 sentence calm, evidence-based synthesis referencing density, bilateral temples, vertex vs donor counts, scalp health, and strand attributes>,
     "protocol": [
       { "title": <short title>, "detail": <1-2 sentence tailored recommendation> },
       { "title": <short title>, "detail": <1-2 sentence tailored recommendation> },
@@ -66,7 +69,7 @@ def call_gemini_vision(photos: dict, cv_features: dict, api_key: str):
     if cv_features:
         parts.append({"text": f"Extracted CV Telemetry: {json.dumps(cv_features)}"})
 
-    for angle in ("crown", "side", "back", "front"):
+    for angle in ("front", "leftTemple", "rightTemple", "top", "crown", "back"):
         mime, b64 = parse_data_url(photos.get(angle, ""))
         if b64:
             parts.append({"text": f"Angle: {angle}"})
@@ -114,7 +117,7 @@ def handle_analyze_request(raw_body: str):
     if not api_key:
         return 200, {
             "engine": "local-fallback",
-            "note": "No GEMINI_API_KEY configured; using local multi-factor CV model.",
+            "note": "No GEMINI_API_KEY configured; using local 6-zone spatial CV model.",
         }
 
     try:
@@ -124,7 +127,7 @@ def handle_analyze_request(raw_body: str):
             api_key,
         )
         return 200, {
-            "engine": f"Gemini Vision ({GEMINI_MODEL}) + CV",
+            "engine": f"Gemini Vision ({GEMINI_MODEL}) + Spatial CV",
             "result": result,
         }
     except urllib.error.HTTPError as exc:
